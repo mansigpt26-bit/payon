@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cute Animation Page for Music Lovers</title>
+    <style>
+        /* CSS for styling and animations */
+        body {
+            background-color: #f0e8ff; /* Soft, cute purple background */
+            font-family: 'Arial', sans-serif;
+            text-align: center;
+            overflow: hidden; /* Prevent scrolling for full animation feel */
+            animation: pulseBackground 5s infinite; /* Pulsing background for creativity */
+        }
+
+        @keyframes pulseBackground {
+            0% { background-color: #f0e8ff; }
+            50% { background-color: #e6c3ff; } /* Subtle color shift for a lively feel */
+            100% { background-color: #f0e8ff; }
+        }
+
+        h1 {
+            color: #ff69b4; /* Playful pink color */
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1); /* Add some shadow for depth */
+            animation: bounce 2s infinite; /* Make the title bounce */
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); } /* Bouncing effect */
+        }
+
+        .music-notes {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 50px; /* Large, fun size */
+            color: #ff4500; /* Orange-red for a vibrant look */
+            animation: floatNotes 4s infinite ease-in-out; /* Floating animation */
+        }
+
+        @keyframes floatNotes {
+            0% { transform: translate(-50%, -50%) rotate(0deg); }
+            25% { transform: translate(-50%, -60%) rotate(10deg); } /* Float up and rotate */
+            50% { transform: translate(-50%, -50%) rotate(0deg); }
+            75% { transform: translate(-50%, -40%) rotate(-10deg); } /* Float down and rotate */
+            100% { transform: translate(-50%, -50%) rotate(0deg); }
+        }
+
+        /* Multiple notes for a full animation effect */
+        .note1 { left: 30%; animation-duration: 3s; }
+        .note2 { left: 50%; animation-duration: 4s; }
+        .note3 { left: 70%; animation-duration: 5s; }
+
+        .upload-section {
+            margin-top: 20px;
+            padding: 20px;
+            background-color: rgba(255, 255, 255, 0.8); /* Semi-transparent box */
+            border-radius: 10px; /* Rounded edges for cuteness */
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        audio {
+            width: 80%;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Welcome to My Cute Music World! 🎶</h1>
+    
+    <div class="upload-section">
+        <h2>Upload Your Favorite Music and Watch the Magic!</h2>
+        <input type="file" id="musicUpload" accept="audio/*"> <!-- File input for music upload -->
+        <audio id="audioPlayer" controls></audio> <!-- Audio player element -->
+    </div>
+    
+    <!-- Creative animated elements: Music notes floating around -->
+    <div class="music-notes note1">♪</div>
+    <div class="music-notes note2">♫</div>
+    <div class="music-notes note3">♪</div>
+    
+    <script>
+        // JavaScript for interactivity
+        const musicUpload = document.getElementById('musicUpload');
+        const audioPlayer = document.getElementById('audioPlayer');
+        
+        musicUpload.addEventListener('change', function(event) {
+            const file = event.target.files[0]; // Get the selected file
+            if (file) {
+                const objectURL = URL.createObjectURL(file); // Create a URL for the file
+                audioPlayer.src = objectURL; // Set the audio source
+                audioPlayer.load(); // Load the audio
+                audioPlayer.play(); // Auto-play the audio
+                
+                // Add creative interaction: Speed up animations when music plays
+                const notes = document.querySelectorAll('.music-notes');
+                notes.forEach(note => {
+                    note.style.animationDuration = '2s'; // Make notes float faster
+                });
+                
+                audioPlayer.addEventListener('ended', function() { // Reset when music ends
+                    notes.forEach(note => {
+                        note.style.animationDuration = '4s'; // Back to original speed
+                    });
+                });
+            }
+        });
+    </script>
+</body>
+</html>
